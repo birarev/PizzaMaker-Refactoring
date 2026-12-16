@@ -7,13 +7,8 @@ namespace PizzaMaker.Models
         public Pizza FirstHalf { get; }
         public Pizza SecondHalf { get; }
 
-        public override decimal Price => (FirstHalf.BasePrice + SecondHalf.BasePrice) / 2 * (Size switch
-        {
-            PizzaSize.Small => 0.7m,
-            PizzaSize.Medium => 1.0m,
-            PizzaSize.Large => 1.3m,
-            _ => 1.0m
-        });
+        public override decimal Price => 
+            (FirstHalf.BasePrice + SecondHalf.BasePrice) / 2 * GetSizeMultiplier();
 
         public CombinedPizza(Pizza firstHalf, Pizza secondHalf)
             : base($"Комбинированная: {firstHalf.Name} + {secondHalf.Name}", firstHalf.Dough)

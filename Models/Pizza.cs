@@ -27,18 +27,22 @@ namespace PizzaMaker.Models
 
         public decimal BasePrice => Dough.Price + Ingredients.Sum(i => i.Price) + (Border?.Price ?? 0);
 
+        protected decimal GetSizeMultiplier()
+        {
+            return Size switch
+            {
+                PizzaSize.Small => 0.7m,
+                PizzaSize.Medium => 1.0m,
+                PizzaSize.Large => 1.3m,
+                _ => 1.0m
+            };
+        }
+
         public virtual decimal Price
         {
             get
             {
-                var multiplier = Size switch
-                {
-                    PizzaSize.Small => 0.7m,
-                    PizzaSize.Medium => 1.0m,
-                    PizzaSize.Large => 1.3m,
-                    _ => 1.0m
-                };
-                return BasePrice * multiplier;
+                return BasePrice * GetSizeMultiplier();
             }
         }
 
