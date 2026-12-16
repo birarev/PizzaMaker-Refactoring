@@ -4,24 +4,24 @@ namespace PizzaMaker.Menu
 {
     public class MainMenu
     {
-        private readonly PizzaMenu _pizzaService;
-        private readonly IngredientMenu _ingredientService;
-        private readonly DoughMenu _doughService;
-        private readonly BorderMenu _borderService;
-        private readonly OrderMenu _orderService;
+        private readonly PizzaMenu _pizzaMenu;
+        private readonly IngredientMenu _ingredientMenu;
+        private readonly DoughMenu _doughMenu;
+        private readonly BorderMenu _borderMenu;
+        private readonly OrderMenu _orderMenu;
 
         public MainMenu(
-            PizzaMenu pizzaService,
-            IngredientMenu ingredientService,
-            DoughMenu doughService,
-            BorderMenu borderService,
-            OrderMenu orderService)
+            PizzaMenu pizzaMenu,
+            IngredientMenu ingredientMenu,
+            DoughMenu doughMenu,
+            BorderMenu borderMenu,
+            OrderMenu orderMenu)
         {
-            _pizzaService = pizzaService;
-            _ingredientService = ingredientService;
-            _doughService = doughService;
-            _borderService = borderService;
-            _orderService = orderService;
+            _pizzaMenu = pizzaMenu;
+            _ingredientMenu = ingredientMenu;
+            _doughMenu = doughMenu;
+            _borderMenu = borderMenu;
+            _orderMenu = orderMenu;
         }
 
         public void ShowMainMenu()
@@ -43,19 +43,19 @@ namespace PizzaMaker.Menu
                 switch (choice)
                 {
                     case "1":
-                        _pizzaService.PizzasMenu();
+                        _pizzaMenu.PizzasMenu();
                         break;
                     case "2":
-                        _ingredientService.IngredientsMenu();
+                        _ingredientMenu.IngredientsMenu();
                         break;
                     case "3":
-                        _doughService.DoughsMenu();
+                        _doughMenu.DoughsMenu();
                         break;
                     case "4":
-                        _borderService.BordersMenu();
+                        _borderMenu.BordersMenu();
                         break;
                     case "5":
-                        _orderService.OrdersMenu();
+                        _orderMenu.OrdersMenu();
                         break;
                     case "6":
                         return;

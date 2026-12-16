@@ -6,18 +6,18 @@ namespace PizzaMaker
     {
         public static void Main(string[] args)
         {
-            var ingredientService = new IngredientMenu();
-            var doughService = new DoughMenu();
-            var borderService = new BorderMenu();
-            var pizzaService = new PizzaMenu();
-            var orderService = new OrderMenu(pizzaService);
+            var ingredientMenu = new IngredientMenu();
+            var doughMenu = new DoughMenu();
+            var borderMenu = new BorderMenu();
+            var pizzaMenu = new PizzaMenu();
+            var orderMenu = new OrderMenu(pizzaMenu);
 
             var mainMenu = new MainMenu(
-                pizzaService,
-                ingredientService,
-                doughService,
-                borderService,
-                orderService);
+                pizzaMenu,
+                ingredientMenu,
+                doughMenu,
+                borderMenu,
+                orderMenu);
 
             mainMenu.ShowMainMenu();
         }
