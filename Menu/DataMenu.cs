@@ -105,13 +105,16 @@ namespace PizzaMaker.Menu
             Console.ReadKey();
         }
 
-        protected void DeleteItem<T>(List<T> items, string description) where T : Entity
+        protected void DeleteItem<T>(
+            List<T> items,
+            string description,
+            string successMessage) where T : Entity
         {
             var item = SelectItem(description + " для удаления", items);
             if (item != null)
             {
                 items.Remove(item);
-                Console.WriteLine($"{description} удалён(а).");
+                Console.WriteLine(successMessage);
                 Console.ReadKey();
             }
         }

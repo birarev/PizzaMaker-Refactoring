@@ -100,13 +100,7 @@ namespace PizzaMaker.Menu
             Console.WriteLine("        Удалить бортик       ");
             Console.WriteLine("=============================");
 
-            var border = SelectItem("бортик для удаления", _borders);
-            if (border != null)
-            {
-                _borders.Remove(border);
-                Console.WriteLine("Бортик удален");
-                Console.ReadKey();
-            }
+            DeleteItem(_borders, "Бортик", "Бортик удалён");
         }
 
         private void ConfigureCompatibility()

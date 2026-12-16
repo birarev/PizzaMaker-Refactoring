@@ -183,13 +183,7 @@ namespace PizzaMaker.Menu
             Console.WriteLine("        Удалить заказ        ");
             Console.WriteLine("=============================");
 
-            var order = SelectItem("заказ для удаления", _orders);
-            if (order != null)
-            {
-                _orders.Remove(order);
-                Console.WriteLine("Заказ удален");
-                Console.ReadKey();
-            }
+            DeleteItem(_orders, "Заказ", "Заказ удалён");
         }
 
         private void FilterOrders()

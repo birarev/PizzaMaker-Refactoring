@@ -92,13 +92,7 @@ namespace PizzaMaker.Menu
             Console.WriteLine("      Удалить ингредиент     ");
             Console.WriteLine("=============================");
 
-            var ingredient = SelectItem("Ингредиент для удаления", _ingredients);
-            if (ingredient != null)
-            {
-                _ingredients.Remove(ingredient);
-                Console.WriteLine("Ингредиент удален");
-                Console.ReadKey();
-            }
+            DeleteItem(_ingredients, "Ингредиент", "Ингредиент удалён");
         }
     }
 }

@@ -110,13 +110,7 @@ namespace PizzaMaker.Menu
             Console.WriteLine("        Удалить основу       ");
             Console.WriteLine("=============================");
 
-            var dough = SelectItem("основу для удаления", _doughs);
-            if (dough != null)
-            {
-                _doughs.Remove(dough);
-                Console.WriteLine("Основа удалена.");
-                Console.ReadKey();
-            }
+            DeleteItem(_doughs, "Основу", "Основа удалена");
         }
     }
 }

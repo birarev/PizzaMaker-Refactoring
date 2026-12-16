@@ -226,13 +226,7 @@ namespace PizzaMaker.Menu
             Console.WriteLine("        Удалить пиццу        ");
             Console.WriteLine("=============================");
 
-            var pizza = SelectItem("пиццу для удаления", _pizzas);
-            if (pizza != null)
-            {
-                _pizzas.Remove(pizza);
-                Console.WriteLine("Пицца удалена");
-                Console.ReadKey();
-            }
+            DeleteItem(_pizzas, "Пиццу", "Пицца удалена");
         }
 
         private void FilterPizzas()
