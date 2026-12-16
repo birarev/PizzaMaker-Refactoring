@@ -6,7 +6,27 @@ namespace PizzaMaker.Models
     {
         public string Name { get; set; }
         public decimal Price { get; set; }
-        public List<Pizza> CompatiblePizzas { get; set; } = new List<Pizza>();
+        private readonly List<Pizza> _compatiblePizzas = new();
+        public IReadOnlyList<Pizza> CompatiblePizzas => _compatiblePizzas.AsReadOnly();
+
+        public void AddCompatiblePizza(Pizza pizza)
+        {
+            if (pizza == null)
+                throw new ArgumentNullException(nameof(pizza));
+
+            if (!_compatiblePizzas.Contains(pizza))
+                _compatiblePizzas.Add(pizza);
+        }
+
+        public void RemoveCompatiblePizza(Pizza pizza)
+        {
+            _compatiblePizzas.Remove(pizza);
+        }
+
+        public void ClearCompatiblePizzas()
+        {
+            _compatiblePizzas.Clear();
+        }
 
         public Border(string name, decimal price)
         {
@@ -17,7 +37,7 @@ namespace PizzaMaker.Models
         public Border Clone()
         {
             var clone = new Border(Name, Price);
-            clone.CompatiblePizzas = new List<Pizza>(CompatiblePizzas);
+            clone._compatiblePizzas.AddRange(_compatiblePizzas);
             return clone;
         }
 

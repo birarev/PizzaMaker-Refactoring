@@ -6,7 +6,7 @@ namespace PizzaMaker.Models
     public class Pizza : Entity, ICloneable<Pizza>, PizzaMaker.Interfaces.IEquatable<Pizza>
     {
         private Dough _dough;
-        private List<Ingredient> _ingredients = new List<Ingredient>();
+        private readonly List<Ingredient> _ingredients = new();
 
         public string Name { get; set; }
 
@@ -16,11 +16,7 @@ namespace PizzaMaker.Models
             set => _dough = value ?? throw new ArgumentNullException("Основа обязательна для пиццы");
         }
 
-        public List<Ingredient> Ingredients
-        {
-            get => _ingredients;
-            set => _ingredients = value ?? new List<Ingredient>();
-        }
+        public IReadOnlyList<Ingredient> Ingredients => _ingredients.AsReadOnly();
 
         public Border Border { get; set; }
         public PizzaSize Size { get; set; } = PizzaSize.Medium;
@@ -56,16 +52,16 @@ namespace PizzaMaker.Models
         {
             if (ingredient == null) return;
 
-            Ingredients.Add(ingredient);
+            _ingredients.Add(ingredient);
             if (doubleIngredient)
             {
-                Ingredients.Add(ingredient.Clone());
+                _ingredients.Add(ingredient.Clone());
             }
         }
 
         public void RemoveIngredient(Ingredient ingredient)
         {
-            Ingredients.RemoveAll(i => i.Equals(ingredient));
+            _ingredients.RemoveAll(i => i.Equals(ingredient));
         }
 
         public void SetBorder(Border border)
@@ -77,10 +73,15 @@ namespace PizzaMaker.Models
         {
             var clone = new Pizza(Name, Dough.Clone())
             {
-                Ingredients = Ingredients.Select(i => i.Clone()).ToList(),
                 Border = Border?.Clone(),
                 Size = Size
             };
+
+            foreach (var ingredient in _ingredients)
+            {
+                clone._ingredients.Add(ingredient.Clone());
+            }
+
             return clone;
         }
 

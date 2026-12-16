@@ -37,34 +37,46 @@ namespace PizzaMaker.Menu
             Pizza pepperoni,
             Pizza hamAndMushrooms)
         {
-            _orders.Add(new Order
+            var todayOrder = new Order
             {
-                Pizzas = new List<Pizza> { margherita, hamAndMushrooms },
                 Comment = "Сегодняшний заказ",
                 OrderTime = DateTime.Now
-            });
+            };
 
-            _orders.Add(new Order
+            todayOrder.AddPizza(margherita);
+            todayOrder.AddPizza(hamAndMushrooms);
+            _orders.Add(todayOrder);
+
+            var yesterdayOrder = new Order
             {
-                Pizzas = new List<Pizza> { pepperoni },
                 Comment = "Вчерашний заказ",
                 OrderTime = DateTime.Now.AddDays(-1)
-            });
+            };
 
-            _orders.Add(new Order
+            yesterdayOrder.AddPizza(pepperoni);
+            _orders.Add(yesterdayOrder);
+
+            var weekOldOrder = new Order
             {
-                Pizzas = new List<Pizza> { margherita, pepperoni },
                 Comment = "Заказ недельной давности",
                 OrderTime = DateTime.Now.AddDays(-7)
-            });
+            };
 
-            _orders.Add(new Order
+            weekOldOrder.AddPizza(margherita);
+            weekOldOrder.AddPizza(pepperoni);
+            _orders.Add(weekOldOrder);
+
+            var scheduledOrder = new Order
             {
-                Pizzas = new List<Pizza> { margherita, pepperoni, hamAndMushrooms },
                 Comment = "Отложенный заказ",
                 OrderTime = DateTime.Now,
                 ScheduledTime = DateTime.Now.AddDays(2).AddHours(3)
-            });
+            };
+
+            scheduledOrder.AddPizza(margherita);
+            scheduledOrder.AddPizza(pepperoni);
+            scheduledOrder.AddPizza(hamAndMushrooms);
+            _orders.Add(scheduledOrder);
         }
 
         private PizzaBorders InitializeBorders()
@@ -133,15 +145,15 @@ namespace PizzaMaker.Menu
             margherita.AddIngredient(ingredients.Mozzarella);
             margherita.AddIngredient(ingredients.Tomatoes);
             margherita.AddIngredient(ingredients.TomatoSauce);
-            borders.Cheese.CompatiblePizzas.Add(margherita);
+            borders.Cheese.AddCompatiblePizza(margherita);
             _pizzas.Add(margherita);
 
             var pepperoni = new Pizza("Пепперони", doughs.Thin);
             pepperoni.AddIngredient(ingredients.Mozzarella);
             pepperoni.AddIngredient(ingredients.Pepperoni);
             pepperoni.AddIngredient(ingredients.TomatoSauce);
-            borders.Cheese.CompatiblePizzas.Add(pepperoni);
-            borders.Sesame.CompatiblePizzas.Add(pepperoni);
+            borders.Cheese.AddCompatiblePizza(pepperoni);
+            borders.Sesame.AddCompatiblePizza(pepperoni);
             _pizzas.Add(pepperoni);
 
             var hamAndMushrooms = new Pizza("Ветчина и грибы", doughs.Thick);

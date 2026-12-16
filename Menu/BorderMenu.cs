@@ -113,7 +113,7 @@ namespace PizzaMaker.Menu
             if (border == null) return;
 
             Console.WriteLine($"Текущая совместимость бортика '{border.Name}':");
-            DisplayItems(border.CompatiblePizzas, "совместимых пицц");
+            DisplayItems(border.CompatiblePizzas.ToList(), "совместимых пицц");
 
             Console.WriteLine("1. Добавить совместимую пиццу");
             Console.WriteLine("2. Удалить совместимую пиццу");
@@ -131,7 +131,7 @@ namespace PizzaMaker.Menu
                     RemoveCompatiblePizza(border);
                     break;
                 case "3":
-                    border.CompatiblePizzas.Clear();
+                    border.ClearCompatiblePizzas();
                     Console.WriteLine("Список совместимости очищен");
                     break;
                 default:
@@ -150,7 +150,7 @@ namespace PizzaMaker.Menu
             var pizza = SelectItem("пиццу для добавления", _pizzas);
             if (pizza != null && !border.CompatiblePizzas.Contains(pizza))
             {
-                border.CompatiblePizzas.Add(pizza);
+                border.AddCompatiblePizza(pizza);
                 Console.WriteLine("Пицца добавлена в список совместимых");
             }
         }
@@ -161,10 +161,10 @@ namespace PizzaMaker.Menu
             Console.WriteLine("  Удалить совместимую пиццу  ");
             Console.WriteLine("=============================");
 
-            var pizza = SelectItem("пиццу для удаления", border.CompatiblePizzas);
+            var pizza = SelectItem("пиццу для удаления", border.CompatiblePizzas.ToList());
             if (pizza != null)
             {
-                border.CompatiblePizzas.Remove(pizza);
+                border.RemoveCompatiblePizza(pizza);
                 Console.WriteLine("Пицца удалена из списка совместимых");
             }
         }

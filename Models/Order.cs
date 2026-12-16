@@ -2,7 +2,7 @@ namespace PizzaMaker.Models
 {
     public class Order : Entity, PizzaMaker.Interfaces.IEquatable<Order>
     {
-        private List<Pizza> _pizzas = new List<Pizza>();
+        private readonly List<Pizza> _pizzas = new();
         private DateTime _orderTime;
         private DateTime? _scheduledTime;
         public DateTime? ScheduledTime
@@ -10,11 +10,7 @@ namespace PizzaMaker.Models
             get => _scheduledTime;
             set => _scheduledTime = value >= OrderTime ? value : null;
         }
-        public List<Pizza> Pizzas
-        {
-            get => _pizzas;
-            set => _pizzas = value ?? new List<Pizza>();
-        }
+        public IReadOnlyList<Pizza> Pizzas => _pizzas.AsReadOnly();
 
         public string Comment { get; set; }
 
@@ -35,12 +31,12 @@ namespace PizzaMaker.Models
 
         public void AddPizza(Pizza pizza)
         {
-            Pizzas.Add(pizza ?? throw new ArgumentNullException(nameof(pizza)));
+            _pizzas.Add(pizza ?? throw new ArgumentNullException(nameof(pizza)));
         }
 
         public void RemovePizza(Pizza pizza)
         {
-            Pizzas.RemoveAll(p => p.Equals(pizza));
+            _pizzas.RemoveAll(p => p.Equals(pizza));
         }
 
         public bool Equals(Order other) => base.Equals(other);
