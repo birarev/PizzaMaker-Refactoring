@@ -15,65 +15,28 @@ namespace PizzaMaker.Menu
             InitializeData();
         }
 
-        protected virtual void InitializeData()
+        private sealed record PizzaIngredients(
+            Ingredient Mozzarella,
+            Ingredient Pepperoni,
+            Ingredient Mushrooms,
+            Ingredient Tomatoes,
+            Ingredient TomatoSauce,
+            Ingredient Ham);
+
+        private sealed record PizzaDoughs(
+            Dough Classic,
+            Dough Thin,
+            Dough Thick);
+
+        private sealed record PizzaBorders(
+            Border Cheese,
+            Border Sesame);
+
+        private void InitializeOrders(
+            Pizza margherita,
+            Pizza pepperoni,
+            Pizza hamAndMushrooms)
         {
-            var mozzarella = new Ingredient("Сыр Моцарелла", 229);
-            var pepperoniIngredient = new Ingredient("Пепперони", 229);
-            var mushrooms = new Ingredient("Шампиньоны", 219);
-            var tomatoes = new Ingredient("Помидоры", 219);
-            var tomatoSauce = new Ingredient("Томатный соус", 79);
-            var ham = new Ingredient("Ветчина", 159);
-
-            _ingredients.AddRange(new[]
-            {
-                mozzarella,
-                pepperoniIngredient,
-                mushrooms,
-                tomatoes,
-                tomatoSauce,
-                ham
-            });
-
-            var classicDough = new Dough("Классическая", 400);
-            var thinDough = new Dough("Тонкая", 400);
-            var thickDough = new Dough("Толстая", 420);
-            var blackDough = new Dough("Чёрная", 440);
-
-            _doughs.AddRange(new[]
-            {
-                classicDough,
-                thinDough,
-                thickDough,
-                blackDough
-            });
-
-            var cheeseBorder = new Border("Сырный", 169);
-            var sesameBorder = new Border("С кунжутом", 129);
-            _borders.Add(cheeseBorder);
-            _borders.Add(sesameBorder);
-
-            var margherita = new Pizza("Маргарита", classicDough);
-            margherita.AddIngredient(mozzarella);
-            margherita.AddIngredient(tomatoes);
-            margherita.AddIngredient(tomatoSauce);
-            cheeseBorder.CompatiblePizzas.Add(margherita);
-            _pizzas.Add(margherita);
-
-            var pepperoni = new Pizza("Пепперони", thinDough);
-            pepperoni.AddIngredient(mozzarella);
-            pepperoni.AddIngredient(pepperoniIngredient);
-            pepperoni.AddIngredient(tomatoSauce);
-            cheeseBorder.CompatiblePizzas.Add(pepperoni);
-            sesameBorder.CompatiblePizzas.Add(pepperoni);
-            _pizzas.Add(pepperoni);
-
-            var hamAndMushrooms = new Pizza("Ветчина и грибы", thickDough);
-            hamAndMushrooms.AddIngredient(mozzarella);
-            hamAndMushrooms.AddIngredient(mushrooms);
-            hamAndMushrooms.AddIngredient(tomatoSauce);
-            hamAndMushrooms.AddIngredient(ham);
-            _pizzas.Add(hamAndMushrooms);
-
             _orders.Add(new Order
             {
                 Pizzas = new List<Pizza> { margherita, hamAndMushrooms },
@@ -102,7 +65,105 @@ namespace PizzaMaker.Menu
                 OrderTime = DateTime.Now,
                 ScheduledTime = DateTime.Now.AddDays(2).AddHours(3)
             });
+        }
 
+        private PizzaBorders InitializeBorders()
+        {
+            var cheeseBorder = new Border("Сырный", 169);
+            var sesameBorder = new Border("С кунжутом", 129);
+
+            _borders.Add(cheeseBorder);
+            _borders.Add(sesameBorder);
+
+            return new PizzaBorders(cheeseBorder, sesameBorder);
+        }
+
+        private PizzaDoughs InitializeDoughs()
+        {
+            var classicDough = new Dough("Классическая", 400);
+            var thinDough = new Dough("Тонкая", 400);
+            var thickDough = new Dough("Толстая", 420);
+            var blackDough = new Dough("Чёрная", 440);
+
+            _doughs.AddRange(new[]
+            {
+                classicDough,
+                thinDough,
+                thickDough,
+                blackDough
+            });
+
+            return new PizzaDoughs(classicDough, thinDough, thickDough);
+        }
+
+        private PizzaIngredients InitializeIngredients()
+        {
+            var mozzarella = new Ingredient("Сыр Моцарелла", 229);
+            var pepperoniIngredient = new Ingredient("Пепперони", 229);
+            var mushrooms = new Ingredient("Шампиньоны", 219);
+            var tomatoes = new Ingredient("Помидоры", 219);
+            var tomatoSauce = new Ingredient("Томатный соус", 79);
+            var ham = new Ingredient("Ветчина", 159);
+
+            _ingredients.AddRange(new[]
+            {
+                mozzarella,
+                pepperoniIngredient,
+                mushrooms,
+                tomatoes,
+                tomatoSauce,
+                ham
+            });
+
+            return new PizzaIngredients(
+                mozzarella,
+                pepperoniIngredient,
+                mushrooms,
+                tomatoes,
+                tomatoSauce,
+                ham);
+        }
+
+        private (Pizza margherita, Pizza pepperoni, Pizza hamAndMushrooms) InitializePizzas(
+            PizzaIngredients ingredients,
+            PizzaDoughs doughs,
+            PizzaBorders borders)
+        {
+            var margherita = new Pizza("Маргарита", doughs.Classic);
+            margherita.AddIngredient(ingredients.Mozzarella);
+            margherita.AddIngredient(ingredients.Tomatoes);
+            margherita.AddIngredient(ingredients.TomatoSauce);
+            borders.Cheese.CompatiblePizzas.Add(margherita);
+            _pizzas.Add(margherita);
+
+            var pepperoni = new Pizza("Пепперони", doughs.Thin);
+            pepperoni.AddIngredient(ingredients.Mozzarella);
+            pepperoni.AddIngredient(ingredients.Pepperoni);
+            pepperoni.AddIngredient(ingredients.TomatoSauce);
+            borders.Cheese.CompatiblePizzas.Add(pepperoni);
+            borders.Sesame.CompatiblePizzas.Add(pepperoni);
+            _pizzas.Add(pepperoni);
+
+            var hamAndMushrooms = new Pizza("Ветчина и грибы", doughs.Thick);
+            hamAndMushrooms.AddIngredient(ingredients.Mozzarella);
+            hamAndMushrooms.AddIngredient(ingredients.Mushrooms);
+            hamAndMushrooms.AddIngredient(ingredients.TomatoSauce);
+            hamAndMushrooms.AddIngredient(ingredients.Ham);
+            _pizzas.Add(hamAndMushrooms);
+
+            return (margherita, pepperoni, hamAndMushrooms);
+        }
+
+        protected virtual void InitializeData()
+        {
+            var ingredients = InitializeIngredients();
+            var doughs = InitializeDoughs();
+            var borders = InitializeBorders();
+
+            var (margherita, pepperoni, hamAndMushrooms) =
+                InitializePizzas(ingredients, doughs, borders);
+
+            InitializeOrders(margherita, pepperoni, hamAndMushrooms);
         }
 
         protected void DisplayItems<T>(List<T> items, string description) where T : class
