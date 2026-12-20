@@ -211,21 +211,20 @@ namespace PizzaMaker.Menu
                     if (Console.ReadLine()?.ToLower() == "y")
                     {
                         pizza.Border = null;
+                        break;
                     }
-                    else
+
+                    var border = SelectItem("новый бортик", _borders);
+                    if (border == null)
+                        break;
+
+                    try
                     {
-                        var border = SelectItem("новый бортик", _borders);
-                        if (border != null)
-                        {
-                            try
-                            {
-                                pizza.SetBorder(border);
-                            }
-                            catch (ArgumentException ex)
-                            {
-                                Console.WriteLine($"Ошибка: {ex.Message}");
-                            }
-                        }
+                        pizza.SetBorder(border);
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine($"Ошибка: {ex.Message}");
                     }
                     break;
                 case "6":
