@@ -46,6 +46,104 @@ namespace PizzaMaker.Menu
             }
         }
 
+        private void AddRegularPizza()
+        {
+            Console.Write("Введите название пиццы: ");
+            var name = Console.ReadLine();
+
+            var dough = SelectItem("основу", _doughs);
+            if (dough == null) return;
+
+            var pizza = new Pizza(name, dough);
+
+            AddIngredientsToPizza(pizza, clearScreen: true);
+            AddBorderToPizza(pizza);
+            SetPizzaSize(pizza);
+
+            _pizzas.Add(pizza);
+            Console.WriteLine($"Пицца \"{pizza.Name}\" добавлена. Цена: {pizza.Price} руб.");
+            Console.ReadKey();
+        }
+
+        private void AddCombinedPizza()
+        {
+            Console.Clear();
+            Console.WriteLine("Создание комбинированной пиццы");
+            Console.WriteLine("==============================");
+
+            var firstHalf = SelectItem("первую половину", _pizzas);
+            var secondHalf = SelectItem("вторую половину", _pizzas);
+
+            Console.Write("Введите размер (Small, Medium, Large): ");
+            if (!Enum.TryParse(Console.ReadLine(), true, out PizzaSize size))
+            {
+                Console.WriteLine("Неверный размер, используется Medium");
+                size = PizzaSize.Medium;
+            }
+
+            var combinedPizza = new CombinedPizza(firstHalf, secondHalf) { Size = size };
+            _pizzas.Add(combinedPizza);
+
+            Console.WriteLine($"Комбинированная пицца \"{combinedPizza.Name}\" добавлена. Цена: {combinedPizza.Price} руб.");
+            Console.ReadKey();
+        }
+
+        private void AddIngredientsToPizza(Pizza pizza, bool clearScreen)
+        {
+            while (true)
+            {
+                if (clearScreen)
+                {
+                    Console.Clear();
+                    Console.WriteLine("     Выберите ингредиенты    ");
+                    Console.WriteLine("=============================");
+                }
+
+                var ingredient = SelectItem("ингредиент", _ingredients);
+                if (ingredient == null) break;
+
+                Console.Write("Удвоить ингредиент? (y/n): ");
+                var doubleIng = Console.ReadLine()?.ToLower() == "y";
+
+                pizza.AddIngredient(ingredient, doubleIng);
+            }
+        }
+
+        private void AddBorderToPizza(Pizza pizza)
+        {
+            Console.Write("Добавить бортик? (y/n): ");
+            if (Console.ReadLine()?.ToLower() == "y")
+            {
+                var border = SelectItem("бортик", _borders);
+                if (border != null)
+                {
+                    try
+                    {
+                        pizza.SetBorder(border);
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine($"Ошибка: {ex.Message}");
+                    }
+                }
+            }
+        }
+
+        private void SetPizzaSize(Pizza pizza)
+        {
+            Console.WriteLine("Выберите размер:");
+            Console.WriteLine("1. Маленькая");
+            Console.WriteLine("2. Средняя");
+            Console.WriteLine("3. Большая");
+            Console.Write("Ваш выбор: ");
+
+            if (int.TryParse(Console.ReadLine(), out var sizeChoice) &&
+                sizeChoice >= 1 && sizeChoice <= 3)
+            {
+                pizza.Size = (PizzaSize)(sizeChoice - 1);
+            }
+        }
+
         private void AddPizza()
         {
             Console.Clear();
@@ -58,81 +156,11 @@ namespace PizzaMaker.Menu
             var choice = Console.ReadLine();
             if (choice == "1")
             {
-                Console.Write("Введите название пиццы: ");
-                var name = Console.ReadLine();
-
-                var dough = SelectItem("основу", _doughs);
-                if (dough == null) return;
-
-                var pizza = new Pizza(name, dough);
-
-                while (true)
-                {
-                    Console.Clear();
-                    Console.WriteLine("     Выберите ингредиенты    ");
-                    Console.WriteLine("=============================");
-
-                    var ingredient = SelectItem("ингредиент", _ingredients);
-                    if (ingredient == null) break;
-
-                    Console.Write("Удвоить ингредиент? (y/n): ");
-                    var doubleIng = Console.ReadLine()?.ToLower() == "y";
-
-                    pizza.AddIngredient(ingredient, doubleIng);
-                }
-
-                Console.Write("Добавить бортик? (y/n): ");
-                if (Console.ReadLine()?.ToLower() == "y")
-                {
-                    var border = SelectItem("бортик", _borders);
-                    if (border != null)
-                    {
-                        try
-                        {
-                            pizza.SetBorder(border);
-                        }
-                        catch (ArgumentException ex)
-                        {
-                            Console.WriteLine($"Ошибка: {ex.Message}");
-                        }
-                    }
-                }
-
-                Console.WriteLine("Выберите размер:");
-                Console.WriteLine("1. Маленькая");
-                Console.WriteLine("2. Средняя");
-                Console.WriteLine("3. Большая");
-                Console.Write("Ваш выбор: ");
-
-                if (int.TryParse(Console.ReadLine(), out var sizeChoice) && sizeChoice >= 1 && sizeChoice <= 3)
-                {
-                    pizza.Size = (PizzaSize)(sizeChoice - 1);
-                }
-
-                _pizzas.Add(pizza);
-                Console.WriteLine($"Пицца \"{pizza.Name}\" добавлена. Цена: {pizza.Price} руб.");
-                Console.ReadKey();
+                AddRegularPizza();
             }
             else if (choice == "2")
             {
-                Console.Clear();
-                Console.WriteLine("Создание комбинированной пиццы");
-                Console.WriteLine("==============================");
-
-                var firstHalf = SelectItem("первую половину", _pizzas);
-                var secondHalf = SelectItem("вторую половину", _pizzas);
-
-                Console.Write("Введите размер (Small, Medium, Large): ");
-                if (!Enum.TryParse(Console.ReadLine(), true, out PizzaSize size))
-                {
-                    Console.WriteLine("Неверный размер, используется Medium");
-                    size = PizzaSize.Medium;
-                }
-
-                var combinedPizza = new CombinedPizza(firstHalf, secondHalf) { Size = size };
-                _pizzas.Add(combinedPizza);
-                Console.WriteLine($"Комбинированная пицца \"{combinedPizza.Name}\" добавлена. Цена: {combinedPizza.Price} руб.");
-                Console.ReadKey();
+                AddCombinedPizza();
             }
         }
 
@@ -298,44 +326,9 @@ namespace PizzaMaker.Menu
             var pizza = new Pizza(name, dough);
 
             Console.WriteLine("Добавьте ингредиенты:");
-            while (true)
-            {
-                var ingredient = SelectItem("ингредиент", _ingredients);
-                if (ingredient == null) break;
-
-                Console.Write("Удвоить ингредиент? (y/n): ");
-                var doubleIng = Console.ReadLine()?.ToLower() == "y";
-
-                pizza.AddIngredient(ingredient, doubleIng);
-            }
-
-            Console.Write("Добавить бортик? (y/n): ");
-            if (Console.ReadLine() == "y")
-            {
-                var border = SelectItem("бортик", _borders);
-                if (border != null)
-                {
-                    try
-                    {
-                        pizza.SetBorder(border);
-                    }
-                    catch (ArgumentException ex)
-                    {
-                        Console.WriteLine($"Ошибка: {ex.Message}");
-                    }
-                }
-            }
-
-            Console.Write("Введите размер (Small, Medium, Large): ");
-            if (Enum.TryParse(Console.ReadLine(), true, out PizzaSize size))
-            {
-                pizza.Size = size;
-            }
-            else
-            {
-                Console.WriteLine("Неверный размер, используется Medium");
-            }
-
+            AddIngredientsToPizza(pizza, clearScreen: false);
+            AddBorderToPizza(pizza);
+            SetPizzaSize(pizza);
             return pizza;
         }
 
