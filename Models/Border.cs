@@ -28,6 +28,11 @@ namespace PizzaMaker.Models
             _compatiblePizzas.Clear();
         }
 
+        public bool IsCompatibleWith(Pizza pizza)
+        {
+            return _compatiblePizzas.Count == 0 || _compatiblePizzas.Contains(pizza);
+        }
+
         public Border(string name, decimal price)
         {
             Name = name;

@@ -341,7 +341,7 @@ namespace PizzaMaker.Menu
             if (firstHalf == null) return null;
 
             var firstHalfBorders = _borders
-                .Where(b => b.CompatiblePizzas.Count == 0 || b.CompatiblePizzas.Contains(firstHalf))
+                .Where(b => b.IsCompatibleWith(firstHalf))
                 .ToList();
 
             Console.WriteLine("\nДоступные бортики для первой половины:");
@@ -353,7 +353,7 @@ namespace PizzaMaker.Menu
             if (secondHalf == null) return null;
 
             var secondHalfBorders = _borders
-                .Where(b => b.CompatiblePizzas.Count == 0 || b.CompatiblePizzas.Contains(secondHalf))
+                .Where(b => b.IsCompatibleWith(secondHalf))
                 .ToList();
 
             Console.WriteLine("\nДоступные бортики для второй половины:");
